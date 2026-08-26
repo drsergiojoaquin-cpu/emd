@@ -1,0 +1,49 @@
+{
+  "name": "nutridieta-escritorio",
+  "productName": "NutriDieta",
+  "version": "1.0.0",
+  "description": "Sistema de escritorio para diseño y edición de planes de alimentación para pacientes, basado en recomendaciones de nutrición actualizadas (ADA, AHA/DASH, KDOQI, Guías Alimentarias) y en el Sistema Mexicano de Alimentos Equivalentes (SMAE).",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "author": "Dr. Sergio Joaquín",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env NODE_ENV=development electron .\"",
+    "build": "tsc -p tsconfig.json && tsc -p electron/tsconfig.json && vite build",
+    "build:electron": "npm run build && electron-builder",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p electron/tsconfig.json --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^31.0.2",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "mx.com.nutridieta.escritorio",
+    "productName": "NutriDieta",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": { "target": "dmg" },
+    "win": { "target": "nsis" },
+    "linux": { "target": "AppImage" }
+  }
+}
