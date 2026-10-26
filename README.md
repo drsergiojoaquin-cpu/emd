@@ -5,6 +5,10 @@ alimentación individualizados para pacientes, construida con **Electron + React
 TypeScript**. Todos los datos se guardan localmente en el equipo (no requiere
 internet ni servidor).
 
+> 💳 Este repositorio también incluye **CobraMed**, una app de escritorio
+> independiente para la cobranza del consultorio (cargos, pagos, recibos,
+> reportes y recordatorios de adeudo). Ver [`cobranza/README.md`](cobranza/README.md).
+
 ## ¿Qué hace?
 
 - **Expediente de pacientes**: datos antropométricos, actividad física, objetivo y
